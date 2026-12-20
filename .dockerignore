@@ -8,6 +8,7 @@
 *.key
 *.p12
 node_modules
+public
 tests
 docs
 README.md

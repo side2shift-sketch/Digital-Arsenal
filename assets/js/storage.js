@@ -80,6 +80,19 @@ export async function loadSeedData() {
     fetch(SEED_URLS.tags, { cache: 'no-cache' })
   ]);
 
+  // On static deployments where private ./data/*.json are intentionally omitted (404),
+  // initialize cleanly with an empty library rather than failing app startup.
+  if (resResp.status === 404 || colResp.status === 404 || tagResp.status === 404) {
+    return {
+      version: SCHEMA_VERSION,
+      source: 'empty-initial',
+      lastSavedAt: new Date().toISOString(),
+      resources: [],
+      collections: [],
+      tags: []
+    };
+  }
+
   if (!resResp.ok || !colResp.ok || !tagResp.ok) {
     throw new Error('Failed to load initial JSON datasets from ./data/');
   }

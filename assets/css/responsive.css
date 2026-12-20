@@ -1,5 +1,15 @@
 /* Digital Arsenal — Responsive Breakpoints */
 
+@media (min-width: 901px) {
+  .sidebar-backdrop,
+  .sidebar-backdrop.visible {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
 @media (max-width: 1439px) {
   .resource-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

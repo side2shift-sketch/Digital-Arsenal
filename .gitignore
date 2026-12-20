@@ -10,6 +10,7 @@
 
 # Dependencies and build/runtime artifacts
 node_modules/
+.firebase/
 npm-debug.log*
 .DS_Store
 Thumbs.db

@@ -242,7 +242,7 @@ async function init() {
 
   applyHashRoute();
   bindEvents();
-  renderAll();
+  renderAll({ pushHistory: false });
   registerServiceWorker();
   // Probe optional Stage 2/3B backend capabilities asynchronously without blocking initial load
   refreshBackendCapabilities(false);
@@ -570,7 +570,7 @@ async function exportJsonBackup() {
   URL.revokeObjectURL(url);
 }
 
-function updateHash() {
+function updateHash({ push = true } = {}) {
   let hash = `#/${state.view}`;
   if (state.activeResourceId) {
     hash = `#/resource/${encodeURIComponent(state.activeResourceId)}`;
@@ -578,7 +578,11 @@ function updateHash() {
     hash = `#/collection/${encodeURIComponent(state.filterCollection)}`;
   }
   if (window.location.hash !== hash) {
-    window.history.replaceState(null, '', hash);
+    if (push) {
+      window.history.pushState(null, '', hash);
+    } else {
+      window.history.replaceState(null, '', hash);
+    }
   }
 }
 
@@ -640,7 +644,7 @@ function applyHashRoute() {
 }
 
 /* ==================== RENDERING ==================== */
-function renderAll({ preserveSearchFocus = false } = {}) {
+function renderAll({ preserveSearchFocus = false, pushHistory = true } = {}) {
   const searchEl = document.getElementById('global-search-input');
   const hadFocus = preserveSearchFocus && searchEl && document.activeElement === searchEl;
   const selStart = hadFocus ? searchEl.selectionStart : null;
@@ -669,7 +673,7 @@ function renderAll({ preserveSearchFocus = false } = {}) {
     }
   }
 
-  updateHash();
+  updateHash({ push: pushHistory });
 }
 
 function renderMainContent(precomputedStats = null) {
@@ -1271,6 +1275,12 @@ async function handleResourceFormSubmit(e) {
     return;
   }
 
+  // Auto-detect website vs GitHub in Quick Capture when default type is github for a non-GitHub URL
+  if (mode === 'quick' && d.type === 'github' && urlTrimmed && !parseGitHubUrl(urlTrimmed)) {
+    const detected = identifyUrl(urlTrimmed);
+    d.type = (detected?.type && detected.type !== 'github') ? detected.type : 'website';
+  }
+
   // Ensure derived fields for quick capture
   const gh = d.type === 'github' ? parseGitHubUrl(urlTrimmed) : null;
   const dom = extractDomain(urlTrimmed);
@@ -1341,15 +1351,8 @@ async function handleResourceFormSubmit(e) {
     state.resources.unshift(created);
     const saved = await persist();
     state.modal = null;
-    if (isQuick && state.view === 'dashboard') {
-      renderAll();
-    } else if (isQuick) {
-      state.view = 'inbox';
-      state.activeResourceId = null;
-      renderAll();
-    } else {
-      renderAll();
-    }
+    // Stay on the user's current view instead of unexpectedly redirecting to Inbox
+    renderAll({ pushHistory: false });
     if (saved.ok) {
       showToast(isQuick ? `Captured "${created.name}" into Inbox` : `Added "${created.name}"`);
     }
@@ -1509,7 +1512,21 @@ async function applyImport(mode, preview) {
 function bindEvents() {
   window.addEventListener('hashchange', () => {
     applyHashRoute();
-    renderAll();
+    renderAll({ pushHistory: false });
+  });
+
+  window.addEventListener('popstate', () => {
+    applyHashRoute();
+    renderAll({ pushHistory: false });
+  });
+
+  // Clear mobile sidebar drawer state if viewport widens to desktop (> 900px)
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && state.mobileSidebarOpen) {
+      state.mobileSidebarOpen = false;
+      els.shell?.classList.remove('mobile-sidebar-open');
+      els.backdrop?.classList.remove('visible');
+    }
   });
 
   // Online / offline network state listeners

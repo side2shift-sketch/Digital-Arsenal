@@ -89,8 +89,8 @@
 
   /* Z-Layers */
   --z-topbar: 20;
-  --z-sidebar: 30;
-  --z-backdrop: 40;
+  --z-backdrop: 25;
+  --z-sidebar: 35;
   --z-dropdown: 50;
   --z-modal: 60;
   --z-toast: 80;

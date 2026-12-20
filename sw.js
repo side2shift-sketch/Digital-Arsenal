@@ -6,7 +6,7 @@
  *     private API responses, or future cloud sync responses.
  */
 
-const CACHE_NAME = 'digital-arsenal-shell-v6';
+const CACHE_NAME = 'digital-arsenal-shell-v9';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -35,10 +35,7 @@ const APP_SHELL_ASSETS = [
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/icons/icon-512-maskable.png',
-  './data/resources.json',
-  './data/collections.json',
-  './data/tags.json'
+  './assets/icons/icon-512-maskable.png'
 ];
 
 const EXCLUDED_PATH_PATTERNS = [
@@ -76,7 +73,9 @@ function shouldCacheRequest(request) {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL_ASSETS))
+      .then((cache) => Promise.all(
+        APP_SHELL_ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })))
+      ))
       .then(() => self.skipWaiting())
   );
 });
