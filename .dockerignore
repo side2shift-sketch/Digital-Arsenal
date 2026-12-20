@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+.sessions
+*.session.json
+*.pem
+*.key
+*.p12
+node_modules
+tests
+docs
+README.md
+.DS_Store
+Thumbs.db

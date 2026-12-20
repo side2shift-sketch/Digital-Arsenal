@@ -1,0 +1,14 @@
+{
+  "name": "digital-arsenal",
+  "version": "4.3.0",
+  "description": "Personal developer resource library with IndexedDB PWA, GitHub App OAuth, encrypted persistent sessions, and automatic cloud sync.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

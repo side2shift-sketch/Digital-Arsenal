@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ai-agents",
+    "name": "AI & Agents",
+    "description": "LLM orchestration, autonomous agents, RAG pipelines, and local inference."
+  },
+  {
+    "id": "python-development",
+    "name": "Python Development",
+    "description": "Package managers, async runtimes, typing tools, and Python ecosystems."
+  },
+  {
+    "id": "web-development",
+    "name": "Web Development",
+    "description": "Browser standards, CSS systems, frontend architecture, and web tooling."
+  },
+  {
+    "id": "developer-tools",
+    "name": "Developer Tools",
+    "description": "CLI utilities, editors, profilers, and terminal workflow enhancers."
+  },
+  {
+    "id": "devops",
+    "name": "DevOps",
+    "description": "Containers, CI/CD, observability, networking, and infrastructure patterns."
+  },
+  {
+    "id": "databases",
+    "name": "Databases",
+    "description": "Relational, embedded, vector, and analytical storage engines."
+  },
+  {
+    "id": "data-science",
+    "name": "Data Science",
+    "description": "Dataframes, visualization, statistics, and reproducible ML workflows."
+  },
+  {
+    "id": "finance-trading",
+    "name": "Finance & Trading",
+    "description": "Market data APIs, quantitative analysis, backtesting, and portfolio tools."
+  },
+  {
+    "id": "self-hosted",
+    "name": "Self-Hosted",
+    "description": "Open-source alternatives to run on personal servers and homelabs."
+  },
+  {
+    "id": "automation",
+    "name": "Automation",
+    "description": "Workflow engines, browser automation, scraping, and scheduled jobs."
+  },
+  {
+    "id": "ideas-experiments",
+    "name": "Ideas & Experiments",
+    "description": "Interesting architectures, weekend prototypes, and concepts to revisit."
+  }
+]

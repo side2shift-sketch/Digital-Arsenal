@@ -1,0 +1,15 @@
+# Secrets, persistent encrypted sessions, and local env files (NEVER commit)
+.env
+.env.*
+!.env.example
+.sessions/
+*.session.json
+*.pem
+*.key
+*.p12
+
+# Dependencies and build/runtime artifacts
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db

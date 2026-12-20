@@ -1,0 +1,14 @@
+[
+  { "id": "ai", "name": "ai" },
+  { "id": "python", "name": "python" },
+  { "id": "javascript", "name": "javascript" },
+  { "id": "automation", "name": "automation" },
+  { "id": "api", "name": "api" },
+  { "id": "scraping", "name": "scraping" },
+  { "id": "self-hosted", "name": "self-hosted" },
+  { "id": "cli", "name": "cli" },
+  { "id": "database", "name": "database" },
+  { "id": "browser", "name": "browser" },
+  { "id": "machine-learning", "name": "machine-learning" },
+  { "id": "open-source", "name": "open-source" }
+]
